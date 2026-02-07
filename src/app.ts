@@ -9,6 +9,7 @@ import { winstonLoader } from '@/loaders/winston.loader';
 
 import { banner } from './lib/banner';
 import { Logger } from './lib/logger';
+import { databaseLoader } from './loaders/database.loader';
 
 const log = new Logger(__filename);
 
@@ -17,7 +18,7 @@ const log = new Logger(__filename);
  * All loaders are executed one by one in a sequential order.
  */
 bootstrapMicroframework({
-  loaders: [winstonLoader, iocLoader, expressLoader, swaggerLoader],
+  loaders: [winstonLoader, iocLoader, databaseLoader, expressLoader, swaggerLoader],
 })
   .then(() => banner(log))
-  .catch((error) => log.error(`Application is crashed: ${  error}`));
+  .catch((error) => log.error(`Application is crashed: ${error}`));

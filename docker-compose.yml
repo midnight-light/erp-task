@@ -1,0 +1,84 @@
+services:
+  # ======================
+  # MySQL 8.0
+  # =====================
+  mysql:
+    image: mysql:8.0
+    container_name: erp-aero-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${TYPEORM_PASSWORD:-mysql}
+      MYSQL_DATABASE: ${TYPEORM_DATABASE:-erp_aero_t_task}
+      # Explicit encoding for correct work with Unicode
+      MYSQL_CHARSET: utf8mb4
+      MYSQL_COLLATION: utf8mb4_unicode_ci
+    ports:
+      - '${TYPEORM_PORT:-3306}:3306'
+    volumes:
+      # Persistent storage — data will survive docker compose down
+      - mysql_data:/var/lib/mysql
+      # Optional: init-scripts are executed on the first run
+      # - ./docker/mysql/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'mysqladmin',
+          'ping',
+          '-h',
+          'localhost',
+          '-u',
+          'root',
+          '-p${TYPEORM_PASSWORD:-mysql}',
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - app-network
+    # MySQL 8 performance tuning for dev
+    command: >
+      --default-authentication-plugin=mysql_native_password
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --innodb-buffer-pool-size=256M
+
+  # ======================
+  # Node.js Application
+  # ======================
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: erp-aero-app
+    restart: unless-stopped
+    ports:
+      - '${PORT:-3000}:3000'
+      # Debug port (for ts-node-dev --inspect)
+      - '9229:9229'
+    environment:
+      # Override TYPEORM_HOST to the Docker service name (not localhost!)
+      TYPEORM_HOST: mysql
+      TYPEORM_PORT: 3306
+      NODE_ENV: development
+    env_file:
+      - .env
+    volumes:
+      - ./src:/app/src:delegated
+      - ./tsconfig.json:/app/tsconfig.json:ro
+      - ./.env:/app/.env:ro
+      - /app/node_modules
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - app-network
+
+volumes:
+  mysql_data:
+    driver: local
+
+networks:
+  app-network:
+    driver: bridge

@@ -1,6 +1,49 @@
-.vscode
+# Dependencies (ставятся внутри контейнера через npm ci)
 node_modules
-test
-.editorconfig
-.env.example
+
+# Build output
+dist
+
+# Git
+.git
 .gitignore
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Tests
+tests
+**/*.spec.ts
+**/*.test.ts
+coverage
+jest.config.*
+
+# Documentation
+docs
+*.md
+LICENSE
+
+# Docker files (не нужны внутри образа)
+Dockerfile
+Dockerfile.dev
+docker-compose*.yml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Misc
+.editorconfig
+.eslintrc*
+.prettierrc
+commitlint.config.*
+nodemon.json
+.husky
