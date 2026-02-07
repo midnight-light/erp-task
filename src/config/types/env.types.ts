@@ -29,7 +29,11 @@ export interface IValidatedEnv {
   TYPEORM_LOGGER: string;
 
   /** AUTH CONFIG */
-  JWT_SECRET: string;
+  JWT_ACCESS_SECRET: string;
+  JWT_ACCESS_EXPIRES_IN: string;
+  JWT_REFRESH_SECRET: string;
+  JWT_REFRESH_EXPIRES_IN: string;
+  BCRYPT_SALT_ROUNDS: number;
   JWT_EXPIRES_IN: string;
 
   /** EXTERNAL SERVICES CONFIG */
@@ -79,7 +83,11 @@ export interface IDatabaseConfig {
 }
 
 export interface IAuthConfig {
-  readonly jwtSecret: string;
+  readonly jwtAccessSecret: string;
+  readonly jwtRefreshSecret: string;
+  readonly jwtAccessExpiresIn: string;
+  readonly jwtRefreshExpiresIn: string;
+  readonly bcryptSaltRounds: number;
   readonly jwtExpiresIn: string;
 }
 

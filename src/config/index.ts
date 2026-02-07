@@ -84,7 +84,11 @@ const database: IDatabaseConfig = {
  * @description Authentication configuration
  */
 const auth: IAuthConfig = {
-  jwtSecret: validatedEnv.JWT_SECRET,
+  jwtAccessSecret: validatedEnv.JWT_ACCESS_SECRET,
+  jwtRefreshSecret: validatedEnv.JWT_REFRESH_SECRET,
+  jwtAccessExpiresIn: validatedEnv.JWT_ACCESS_EXPIRES_IN,
+  jwtRefreshExpiresIn: validatedEnv.JWT_REFRESH_EXPIRES_IN,
+  bcryptSaltRounds: validatedEnv.BCRYPT_SALT_ROUNDS,
   jwtExpiresIn: validatedEnv.JWT_EXPIRES_IN,
 };
 
