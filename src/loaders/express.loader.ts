@@ -1,15 +1,19 @@
-import { Action, createExpressServer, getMetadataArgsStorage } from 'routing-controllers';
+import { Action, getMetadataArgsStorage, useExpressServer } from 'routing-controllers';
 
 import { config } from '@/config';
 import { Logger } from '@/lib/logger';
 
-import type { Application } from 'express';
+import express, { type Application } from 'express';
 import type { MicroframeworkLoader, MicroframeworkSettings } from 'microframework-w3tec';
 import Container from 'typedi';
 import { TokenService } from '@/api/services/token.service';
 import { BlacklistedTokenRepository } from '@/api/repositories/blacklisted-token.repository';
-import { ICurrentUser } from '@/interfaces/auth/token-payload';
+import { IAccessTokenPayload, ICurrentUser } from '@/interfaces/auth/token-payload';
 import { UserRepository } from '@/api/repositories/user.repository';
+import compression from 'compression';
+import rateLimit from 'express-rate-limit';
+import helmet from 'helmet';
+import ms from 'ms';
 
 export const expressLoader: MicroframeworkLoader = (
   settings: MicroframeworkSettings | undefined
@@ -17,7 +21,38 @@ export const expressLoader: MicroframeworkLoader = (
   const log = new Logger(expressLoader.name);
 
   if (settings) {
-    const app: Application = createExpressServer({
+    const app: Application = express();
+
+    app.use(helmet());
+
+    app.use(
+      compression({
+        filter: (req, res) => {
+          if (req.path.includes('/files/')) {
+            return false;
+          }
+          return compression.filter(req, res);
+        },
+      })
+    );
+
+    app.use(
+      rateLimit({
+        windowMs: ms('15m'),
+        limit: 100,
+        standardHeaders: 'draft-7',
+        legacyHeaders: false,
+        message: {
+          success: false,
+          error: {
+            status: 429,
+            message: 'Too many requests, please try again later',
+          },
+        },
+      })
+    );
+
+    useExpressServer(app, {
       cors: {
         origin: config.security.corsOrigin,
         methods: ['GET', 'HEAD', 'PUT', 'PATCH', 'POST', 'DELETE'],
@@ -45,8 +80,12 @@ export const expressLoader: MicroframeworkLoader = (
         if (!token) {
           return false;
         }
-
-        const payload = tokenService.verifyAccessToken(token);
+        let payload: IAccessTokenPayload;
+        try {
+          payload = tokenService.verifyAccessToken(token);
+        } catch (error) {
+          return false;
+        }
 
         const isBlacklisted = await blacklistRepo.isBlacklisted(payload.jti);
         if (isBlacklisted) {

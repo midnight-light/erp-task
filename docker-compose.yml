@@ -55,10 +55,9 @@ services:
     restart: unless-stopped
     ports:
       - '${PORT:-3000}:3000'
-      # Debug port (for ts-node-dev --inspect)
+      # Debug port
       - '9229:9229'
     environment:
-      # Override TYPEORM_HOST to the Docker service name (not localhost!)
       TYPEORM_HOST: mysql
       TYPEORM_PORT: 3306
       NODE_ENV: development
@@ -66,6 +65,7 @@ services:
       - .env
     volumes:
       - ./src:/app/src:delegated
+      - ./uploads:/app/uploads
       - ./tsconfig.json:/app/tsconfig.json:ro
       - ./.env:/app/.env:ro
       - /app/node_modules

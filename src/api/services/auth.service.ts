@@ -82,8 +82,6 @@ export class AuthService {
       deviceId: uuidv4(),
     };
 
-    this.log.info(`Signing in user ${JSON.stringify(signInInput, null, 2)}...`);
-
     return this.signIn(signInInput);
   }
 

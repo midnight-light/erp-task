@@ -8,6 +8,7 @@ import {
 } from 'typeorm';
 
 import { RefreshTokenEntity } from './refresh-token';
+import { FileEntity } from './file';
 
 @Entity('users')
 export class UserEntity {
@@ -22,6 +23,9 @@ export class UserEntity {
 
   @Column({ type: 'int', default: 0 })
   tokenVersion!: number;
+
+  @OneToMany(() => FileEntity, (file) => file.user, { cascade: true })
+  files!: FileEntity[];
 
   @CreateDateColumn({ type: 'timestamp' })
   createdAt!: Date;

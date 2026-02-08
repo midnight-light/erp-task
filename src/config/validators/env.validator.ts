@@ -48,7 +48,6 @@ export function applyProductionValidation(
 
   return schema.concat(
     Joi.object({
-      JWT_SECRET: Joi.string().min(64).required(),
       SWAGGER_ENABLED: Joi.boolean().valid(false),
       DATABASE_LOGGING: Joi.boolean().valid(false),
       CORS_ORIGIN: Joi.string().not('*').required(),
