@@ -1,5 +1,6 @@
 import dotenv from 'dotenv';
 import Joi from 'joi';
+import type { StringValue } from 'ms';
 
 import {
   appSchema,
@@ -86,10 +87,10 @@ const database: IDatabaseConfig = {
 const auth: IAuthConfig = {
   jwtAccessSecret: validatedEnv.JWT_ACCESS_SECRET,
   jwtRefreshSecret: validatedEnv.JWT_REFRESH_SECRET,
-  jwtAccessExpiresIn: validatedEnv.JWT_ACCESS_EXPIRES_IN,
-  jwtRefreshExpiresIn: validatedEnv.JWT_REFRESH_EXPIRES_IN,
+  jwtAccessExpiresIn: validatedEnv.JWT_ACCESS_EXPIRES_IN as StringValue,
+  jwtRefreshExpiresIn: validatedEnv.JWT_REFRESH_EXPIRES_IN as StringValue,
   bcryptSaltRounds: validatedEnv.BCRYPT_SALT_ROUNDS,
-  jwtExpiresIn: validatedEnv.JWT_EXPIRES_IN,
+  jwtExpiresIn: validatedEnv.JWT_EXPIRES_IN as StringValue,
 };
 
 /**

@@ -6,7 +6,7 @@ import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn } from 'typeor
  *
  */
 @Entity('blacklisted_tokens')
-export class BlacklistedToken {
+export class BlacklistedTokenEntity {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 

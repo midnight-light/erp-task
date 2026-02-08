@@ -20,6 +20,9 @@ export class UserEntity {
   @OneToMany(() => RefreshTokenEntity, (token) => token.user, { cascade: true })
   refreshTokens!: RefreshTokenEntity[];
 
+  @Column({ type: 'int', default: 0 })
+  tokenVersion!: number;
+
   @CreateDateColumn({ type: 'timestamp' })
   createdAt!: Date;
 

@@ -28,9 +28,11 @@ export const swaggerLoader: MicroframeworkLoader = (
         components: {
           schemas,
           securitySchemes: {
-            basicAuth: {
+            bearerAuth: {
               type: 'http',
-              scheme: 'basic',
+              scheme: 'bearer',
+              bearerFormat: 'JWT',
+              description: 'Enter your JWT access token',
             },
           },
         },

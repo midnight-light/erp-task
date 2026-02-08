@@ -1,3 +1,5 @@
+import type { StringValue } from 'ms';
+
 export type NodeEnvironment = 'development' | 'production' | 'test' | 'staging';
 
 export type LogLevel = 'error' | 'warn' | 'info' | 'http' | 'verbose' | 'debug' | 'silly';
@@ -85,10 +87,10 @@ export interface IDatabaseConfig {
 export interface IAuthConfig {
   readonly jwtAccessSecret: string;
   readonly jwtRefreshSecret: string;
-  readonly jwtAccessExpiresIn: string;
-  readonly jwtRefreshExpiresIn: string;
+  readonly jwtAccessExpiresIn: StringValue;
+  readonly jwtRefreshExpiresIn: StringValue;
   readonly bcryptSaltRounds: number;
-  readonly jwtExpiresIn: string;
+  readonly jwtExpiresIn: StringValue;
 }
 
 export interface IRedisConfig {

@@ -11,6 +11,7 @@ export interface IAccessTokenPayload {
   userId: string;
   deviceId: string;
   jti: string;
+  tokenVersion: number;
   type: 'access';
   iat: number;
   exp: number;
@@ -37,11 +38,13 @@ export interface IRefreshTokenPayload {
  * @param userId - User ID
  * @param deviceId - Device ID
  * @param jti - JWT ID
+ * @param tokenVersion - Token version
  * @param exp - Expiration time
  */
 export interface ICurrentUser {
   userId: string;
   deviceId: string;
   jti: string;
+  tokenVersion: number;
   exp: number;
 }
